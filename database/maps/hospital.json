@@ -1,0 +1,177 @@
+{
+  "id": "hospital",
+  "name": "City Multi-Specialty Hospital",
+  "name_kn": "ನಗರ ಮಲ್ಟಿ-ಸ್ಪೆಷಾಲಿಟಿ ಆಸ್ಪತ್ರೆ",
+  "cols": 26,
+  "rows": 16,
+  "cell_size_m": 2.0,
+  "floors": [
+    {
+      "floor": 1,
+      "label": "Floor 1 (Ground)",
+      "label_kn": "ಮಹಡಿ 1 (ನೆಲ ಮಹಡಿ)",
+      "corridors": [
+        [1, 4, 24, 4],
+        [1, 11, 24, 11],
+        [6, 1, 6, 14],
+        [13, 1, 13, 14],
+        [19, 1, 19, 14]
+      ],
+      "rooms": [
+        {
+          "id": "main_entrance",
+          "name": "Main Entrance",
+          "name_kn": "ಮುಖ್ಯ ದ್ವಾರ",
+          "category": "entrance",
+          "rect": [1, 12, 5, 14],
+          "door": [3, 11],
+          "color": "#00d4ff"
+        },
+        {
+          "id": "reception",
+          "name": "Reception",
+          "name_kn": "ಸ್ವಾಗತ ಕೌಂಟರ್",
+          "category": "reception",
+          "rect": [1, 6, 5, 9],
+          "door": [6, 7],
+          "color": "#14dcb4"
+        },
+        {
+          "id": "emergency",
+          "name": "Emergency Ward",
+          "name_kn": "ತುರ್ತು ಚಿಕಿತ್ಸಾ ವಿಭಾಗ",
+          "category": "department",
+          "rect": [1, 1, 5, 3],
+          "door": [3, 4],
+          "color": "#ff526c"
+        },
+        {
+          "id": "pharmacy",
+          "name": "Pharmacy",
+          "name_kn": "ಔಷಧಾಲಯ",
+          "category": "shop",
+          "rect": [7, 1, 11, 3],
+          "door": [9, 4],
+          "color": "#2ed573"
+        },
+        {
+          "id": "general_room",
+          "name": "General Room 101",
+          "name_kn": "ಸಾಮಾನ್ಯ ವಾರ್ಡ್ 101",
+          "category": "room",
+          "rect": [7, 6, 11, 9],
+          "door": [6, 8],
+          "color": "#54a0ff"
+        },
+        {
+          "id": "radiology",
+          "name": "Radiology Lab",
+          "name_kn": "ರೇಡಿಯಾಲಜಿ ಲ್ಯಾಬ್",
+          "category": "lab",
+          "rect": [7, 12, 11, 14],
+          "door": [9, 11],
+          "color": "#ffb830"
+        },
+        {
+          "id": "pathology",
+          "name": "Pathology Lab",
+          "name_kn": "ಪ್ಯಾಥಾಲಜಿ ಲ್ಯಾಬ್",
+          "category": "lab",
+          "rect": [14, 1, 18, 3],
+          "door": [16, 4],
+          "color": "#9b6eff"
+        },
+        {
+          "id": "ambulance_exit",
+          "name": "Ambulance Exit",
+          "name_kn": "ಆಂಬ್ಯುಲೆನ್ಸ್ ನಿರ್ಗಮನ",
+          "category": "exit",
+          "rect": [20, 12, 24, 14],
+          "door": [22, 11],
+          "color": "#00d4ff"
+        },
+        {
+          "id": "stairs_1",
+          "name": "Staircase",
+          "name_kn": "ಮೆಟ್ಟಿಲುಗಳು",
+          "category": "stairs",
+          "connector_id": "hosp_stairs",
+          "rect": [14, 12, 17, 14],
+          "door": [15, 11],
+          "color": "#feca57"
+        },
+        {
+          "id": "elevator_1",
+          "name": "Elevator",
+          "name_kn": "ಲಿಫ್ಟ್",
+          "category": "elevator",
+          "connector_id": "hosp_elevator",
+          "rect": [20, 6, 24, 9],
+          "door": [19, 7],
+          "color": "#48dbfb"
+        }
+      ]
+    },
+    {
+      "floor": 2,
+      "label": "Floor 2 (ICU & Surgery)",
+      "label_kn": "ಮಹಡಿ 2 (ಐಸಿಯು ಮತ್ತು ಶಸ್ತ್ರಚಿಕಿತ್ಸೆ)",
+      "corridors": [
+        [1, 4, 24, 4],
+        [1, 11, 24, 11],
+        [6, 1, 6, 14],
+        [13, 1, 13, 14],
+        [19, 1, 19, 14]
+      ],
+      "rooms": [
+        {
+          "id": "icu",
+          "name": "ICU",
+          "name_kn": "ತೀವ್ರ ನಿಗಾ ಘಟಕ (ICU)",
+          "category": "department",
+          "rect": [1, 1, 5, 3],
+          "door": [3, 4],
+          "color": "#ff526c"
+        },
+        {
+          "id": "cardiology",
+          "name": "Cardiology Department",
+          "name_kn": "ಹೃದ್ರೋಗ ವಿಭಾಗ",
+          "category": "department",
+          "rect": [7, 1, 11, 3],
+          "door": [9, 4],
+          "color": "#9b6eff"
+        },
+        {
+          "id": "operation_theater",
+          "name": "Operation Theater",
+          "name_kn": "ಶಸ್ತ್ರಚಿಕಿತ್ಸಾ ಕೊಠಡಿ",
+          "category": "room",
+          "rect": [14, 1, 24, 3],
+          "door": [16, 4],
+          "color": "#2ed573"
+        },
+        {
+          "id": "stairs_2",
+          "name": "Staircase (F2)",
+          "name_kn": "ಮೆಟ್ಟಿಲುಗಳು (ಮಹಡಿ 2)",
+          "category": "stairs",
+          "connector_id": "hosp_stairs",
+          "rect": [14, 12, 17, 14],
+          "door": [15, 11],
+          "color": "#feca57"
+        },
+        {
+          "id": "elevator_2",
+          "name": "Elevator (F2)",
+          "name_kn": "ಲಿಫ್ಟ್ (ಮಹಡಿ 2)",
+          "category": "elevator",
+          "connector_id": "hosp_elevator",
+          "rect": [20, 6, 24, 9],
+          "door": [19, 7],
+          "color": "#48dbfb"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,168 @@
+{
+  "id": "mall",
+  "name": "Central City Shopping Mall",
+  "name_kn": "ಸೆಂಟ್ರಲ್ ಸಿಟಿ ಶಾಪಿಂಗ್ ಮಾಲ್",
+  "cols": 26,
+  "rows": 16,
+  "cell_size_m": 2.0,
+  "floors": [
+    {
+      "floor": 1,
+      "label": "Floor 1 (Retail)",
+      "label_kn": "ಮಹಡಿ 1 (ಶಾಪಿಂಗ್)",
+      "corridors": [
+        [1, 4, 24, 4],
+        [1, 11, 24, 11],
+        [6, 1, 6, 14],
+        [13, 1, 13, 14],
+        [19, 1, 19, 14]
+      ],
+      "rooms": [
+        {
+          "id": "mall_entrance",
+          "name": "Mall Entrance",
+          "name_kn": "ಮಾಲ್ ಮುಖ್ಯ ದ್ವಾರ",
+          "category": "entrance",
+          "rect": [1, 12, 5, 14],
+          "door": [3, 11],
+          "color": "#00d4ff"
+        },
+        {
+          "id": "info_desk",
+          "name": "Information Desk",
+          "name_kn": "ಮಾಹಿತಿ ಕೇಂದ್ರ",
+          "category": "reception",
+          "rect": [1, 6, 5, 9],
+          "door": [6, 7],
+          "color": "#14dcb4"
+        },
+        {
+          "id": "tech_hub",
+          "name": "Tech Hub Electronics",
+          "name_kn": "ಟೆಕ್ ಹಬ್ ಎಲೆಕ್ಟ್ರಾನಿಕ್ಸ್",
+          "category": "shop",
+          "rect": [1, 1, 5, 3],
+          "door": [3, 4],
+          "color": "#9b6eff"
+        },
+        {
+          "id": "fashion_avenue",
+          "name": "Fashion Avenue",
+          "name_kn": "ಫ್ಯಾಷನ್ ಅವೆನ್ಯೂ",
+          "category": "shop",
+          "rect": [7, 1, 11, 3],
+          "door": [9, 4],
+          "color": "#ff526c"
+        },
+        {
+          "id": "bookstore",
+          "name": "Crossword Bookstore",
+          "name_kn": "ಪುಸ್ತಕ ಮಳಿಗೆ",
+          "category": "shop",
+          "rect": [7, 6, 11, 9],
+          "door": [6, 8],
+          "color": "#2ed573"
+        },
+        {
+          "id": "supermarket",
+          "name": "Hyper Supermarket",
+          "name_kn": "ಹೈಪರ್ ಸೂಪರ್‌ಮಾರ್ಕೆಟ್",
+          "category": "shop",
+          "rect": [7, 12, 11, 14],
+          "door": [9, 11],
+          "color": "#ffb830"
+        },
+        {
+          "id": "south_exit",
+          "name": "South Exit",
+          "name_kn": "ದಕ್ಷಿಣ ನಿರ್ಗಮನ",
+          "category": "exit",
+          "rect": [20, 12, 24, 14],
+          "door": [22, 11],
+          "color": "#00d4ff"
+        },
+        {
+          "id": "stairs_1",
+          "name": "Escalator / Stairs",
+          "name_kn": "ಎಸ್ಕಲೇಟರ್ / ಮೆಟ್ಟಿಲು",
+          "category": "stairs",
+          "connector_id": "mall_stairs",
+          "rect": [14, 12, 17, 14],
+          "door": [15, 11],
+          "color": "#feca57"
+        },
+        {
+          "id": "elevator_1",
+          "name": "Elevator",
+          "name_kn": "ಲಿಫ್ಟ್",
+          "category": "elevator",
+          "connector_id": "mall_elevator",
+          "rect": [20, 6, 24, 9],
+          "door": [19, 7],
+          "color": "#48dbfb"
+        }
+      ]
+    },
+    {
+      "floor": 2,
+      "label": "Floor 2 (Food & Cinema)",
+      "label_kn": "ಮಹಡಿ 2 (ಫುಡ್ ಕೋರ್ಟ್ ಮತ್ತು ಸಿನಿಮಾ)",
+      "corridors": [
+        [1, 4, 24, 4],
+        [1, 11, 24, 11],
+        [6, 1, 6, 14],
+        [13, 1, 13, 14],
+        [19, 1, 19, 14]
+      ],
+      "rooms": [
+        {
+          "id": "food_court",
+          "name": "Food Court",
+          "name_kn": "ಫುಡ್ ಕೋರ್ಟ್",
+          "category": "shop",
+          "rect": [1, 1, 11, 3],
+          "door": [6, 4],
+          "color": "#ffb830"
+        },
+        {
+          "id": "cinema",
+          "name": "Cinema Multiplex",
+          "name_kn": "ಸಿನಿಮಾ ಮಲ್ಟಿಪ್ಲೆಕ್ಸ್",
+          "category": "room",
+          "rect": [14, 1, 24, 3],
+          "door": [16, 4],
+          "color": "#ff526c"
+        },
+        {
+          "id": "gaming_zone",
+          "name": "Arcade Gaming Zone",
+          "name_kn": "ಗೇಮಿಂಗ್ ವಲಯ",
+          "category": "shop",
+          "rect": [1, 6, 5, 9],
+          "door": [6, 7],
+          "color": "#9b6eff"
+        },
+        {
+          "id": "stairs_2",
+          "name": "Escalator / Stairs (F2)",
+          "name_kn": "ಎಸ್ಕಲೇಟರ್ / ಮೆಟ್ಟಿಲು (ಮಹಡಿ 2)",
+          "category": "stairs",
+          "connector_id": "mall_stairs",
+          "rect": [14, 12, 17, 14],
+          "door": [15, 11],
+          "color": "#feca57"
+        },
+        {
+          "id": "elevator_2",
+          "name": "Elevator (F2)",
+          "name_kn": "ಲಿಫ್ಟ್ (ಮಹಡಿ 2)",
+          "category": "elevator",
+          "connector_id": "mall_elevator",
+          "rect": [20, 6, 24, 9],
+          "door": [19, 7],
+          "color": "#48dbfb"
+        }
+      ]
+    }
+  ]
+}

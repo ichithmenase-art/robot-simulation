@@ -1,0 +1,186 @@
+{
+  "id": "college",
+  "name": "JNNCE College Campus",
+  "name_kn": "ಜೆಎನ್‌ಎನ್‌ಸಿಇ ಕಾಲೇಜು ಆವರಣ",
+  "cols": 26,
+  "rows": 16,
+  "cell_size_m": 2.0,
+  "floors": [
+    {
+      "floor": 1,
+      "label": "Floor 1 (Ground)",
+      "label_kn": "ಮಹಡಿ 1 (ನೆಲ ಮಹಡಿ)",
+      "corridors": [
+        [1, 4, 24, 4],
+        [1, 11, 24, 11],
+        [6, 1, 6, 14],
+        [13, 1, 13, 14],
+        [19, 1, 19, 14]
+      ],
+      "rooms": [
+        {
+          "id": "main_entrance",
+          "name": "Main Entrance",
+          "name_kn": "ಮುಖ್ಯ ದ್ವಾರ",
+          "category": "entrance",
+          "rect": [1, 12, 5, 14],
+          "door": [3, 11],
+          "color": "#00d4ff"
+        },
+        {
+          "id": "reception",
+          "name": "Reception",
+          "name_kn": "ಸ್ವಾಗತ ಕೌಂಟರ್",
+          "category": "reception",
+          "rect": [1, 6, 5, 9],
+          "door": [6, 7],
+          "color": "#14dcb4"
+        },
+        {
+          "id": "library",
+          "name": "Library",
+          "name_kn": "ಗ್ರಂಥಾಲಯ",
+          "category": "library",
+          "rect": [1, 1, 5, 3],
+          "door": [3, 4],
+          "color": "#2ed573"
+        },
+        {
+          "id": "cs_dept",
+          "name": "Computer Science Department",
+          "name_kn": "ಕಂಪ್ಯೂಟರ್ ಸೈನ್ಸ್ ವಿಭಾಗ",
+          "category": "department",
+          "rect": [7, 1, 11, 3],
+          "door": [9, 4],
+          "color": "#9b6eff"
+        },
+        {
+          "id": "physics_lab",
+          "name": "Physics Laboratory",
+          "name_kn": "ಭೌತಶಾಸ್ತ್ರ ಪ್ರಯೋಗಾಲಯ",
+          "category": "lab",
+          "rect": [7, 6, 11, 9],
+          "door": [6, 8],
+          "color": "#ffb830"
+        },
+        {
+          "id": "principal_office",
+          "name": "Principal Office",
+          "name_kn": "ಪ್ರಾಂಶುಪಾಲರ ಕಚೇರಿ",
+          "category": "office",
+          "rect": [7, 12, 11, 14],
+          "door": [9, 11],
+          "color": "#ff526c"
+        },
+        {
+          "id": "classroom_101",
+          "name": "Classroom 101",
+          "name_kn": "ತರಗತಿ ಕೊಠಡಿ 101",
+          "category": "classroom",
+          "rect": [14, 1, 18, 3],
+          "door": [16, 4],
+          "color": "#54a0ff"
+        },
+        {
+          "id": "classroom_102",
+          "name": "Classroom 102",
+          "name_kn": "ತರಗತಿ ಕೊಠಡಿ 102",
+          "category": "classroom",
+          "rect": [14, 6, 18, 9],
+          "door": [13, 7],
+          "color": "#54a0ff"
+        },
+        {
+          "id": "exit_gate",
+          "name": "East Exit",
+          "name_kn": "ಪೂರ್ವ ನಿರ್ಗಮನ",
+          "category": "exit",
+          "rect": [20, 12, 24, 14],
+          "door": [22, 11],
+          "color": "#00d4ff"
+        },
+        {
+          "id": "stairs_1",
+          "name": "Staircase A",
+          "name_kn": "ಮೆಟ್ಟಿಲುಗಳು A",
+          "category": "stairs",
+          "connector_id": "stairs_a",
+          "rect": [14, 12, 17, 14],
+          "door": [15, 11],
+          "color": "#feca57"
+        },
+        {
+          "id": "elevator_1",
+          "name": "Elevator",
+          "name_kn": "ಲಿಫ್ಟ್",
+          "category": "elevator",
+          "connector_id": "elevator_main",
+          "rect": [20, 6, 24, 9],
+          "door": [19, 7],
+          "color": "#48dbfb"
+        }
+      ]
+    },
+    {
+      "floor": 2,
+      "label": "Floor 2 (First)",
+      "label_kn": "ಮಹಡಿ 2 (ಮೊದಲ ಮಹಡಿ)",
+      "corridors": [
+        [1, 4, 24, 4],
+        [1, 11, 24, 11],
+        [6, 1, 6, 14],
+        [13, 1, 13, 14],
+        [19, 1, 19, 14]
+      ],
+      "rooms": [
+        {
+          "id": "ai_lab",
+          "name": "AI & Robotics Lab",
+          "name_kn": "ಎಐ ಮತ್ತು ರೋಬೋಟಿಕ್ಸ್ ಲ್ಯಾಬ್",
+          "category": "lab",
+          "rect": [1, 1, 5, 3],
+          "door": [3, 4],
+          "color": "#9b6eff"
+        },
+        {
+          "id": "ece_dept",
+          "name": "Electronics Department",
+          "name_kn": "ಎಲೆಕ್ಟ್ರಾನಿಕ್ಸ್ ವಿಭಾಗ",
+          "category": "department",
+          "rect": [7, 1, 11, 3],
+          "door": [9, 4],
+          "color": "#14dcb4"
+        },
+        {
+          "id": "seminar_hall",
+          "name": "Seminar Hall",
+          "name_kn": "ಸೆಮಿನಾರ್ ಹಾಲ್",
+          "category": "classroom",
+          "rect": [14, 1, 24, 3],
+          "door": [16, 4],
+          "color": "#2ed573"
+        },
+        {
+          "id": "stairs_2",
+          "name": "Staircase A (F2)",
+          "name_kn": "ಮೆಟ್ಟಿಲುಗಳು A (ಮಹಡಿ 2)",
+          "category": "stairs",
+          "connector_id": "stairs_a",
+          "rect": [14, 12, 17, 14],
+          "door": [15, 11],
+          "color": "#feca57"
+        },
+        {
+          "id": "elevator_2",
+          "name": "Elevator (F2)",
+          "name_kn": "ಲಿಫ್ಟ್ (ಮಹಡಿ 2)",
+          "category": "elevator",
+          "connector_id": "elevator_main",
+          "rect": [20, 6, 24, 9],
+          "door": [19, 7],
+          "color": "#48dbfb"
+        }
+      ]
+    }
+  ]
+}

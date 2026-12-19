@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ROBO-KANNADALLI | AI Kannada Voice & Vision Virtual Robot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar glass-card">
+      <div class="brand">
+        <div class="brand-dot"></div>
+        <div>
+          <h1>ROBO-KANNADALLI</h1>
+          <p class="subtitle">JNNCE | AI Kannada Voice &amp; Vision Guided Virtual Robot</p>
+        </div>
+      </div>
+
+      <div class="env-pill" id="envBadge">Hospital | ಆಸ್ಪತ್ರೆ ಪರಿಸರ</div>
+
+      <div class="header-right">
+        <a class="btn btn-teal" href="/indoor3d" style="text-decoration:none;">3D Indoor Nav</a>
+        <a class="btn" href="/indoor" style="text-decoration:none;">2D Indoor Map</a>
+        <div class="conn-badge" id="connBadge">CONNECTING...</div>
+        <div class="status-pill" id="statusPill">
+          <span class="status-dot" id="statusDot"></span>
+          <span id="statusText">IDLE</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main 3-Column Dashboard -->
+    <main class="dashboard-grid">
+      <!-- Left Column -->
+      <section class="col col-left">
+        <!-- Animated Robot Face -->
+        <div class="glass-card panel face-panel">
+          <div class="panel-header">
+            <span>Robot Face &amp; Kannada Speech</span>
+            <span class="badge-mini" id="modeBadge">MANUAL</span>
+          </div>
+          <div class="face-wrap">
+            <canvas id="faceCanvas" width="240" height="170"></canvas>
+          </div>
+          <div class="speech-bubble" id="speechText">
+            ನಮಸ್ಕಾರ! ನಾನು ರೋಬೋ ಕನ್ನಡದಲ್ಲಿ. ನಿಮ್ಮ ಆದೇಶಕ್ಕಾಗಿ ಕಾಯುತ್ತಿದ್ದೇನೆ.
+          </div>
+        </div>
+
+        <!-- Voice Control Panel -->
+        <div class="glass-card panel">
+          <div class="panel-header">
+            <span>Kannada Voice (kn-IN)</span>
+            <span class="badge-mini" id="micStatus">READY</span>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-violet" id="btnVoiceOnce">Listen (V)</button>
+            <button class="btn btn-teal" id="btnVoiceAuto">Auto: OFF</button>
+          </div>
+          <div class="recognized-box">
+            <small>Recognized Kannada Command</small>
+            <div class="kn-text" id="voiceTranscript">ಹೇಳಿ: ಮುಂದೆ ಹೋಗು / ಆಸ್ಪತ್ರೆ / ನಿಲ್ಲು</div>
+          </div>
+          <div class="quick-kn-chips" title="Quick Kannada Voice Command Simulation">
+            <button class="chip" data-kn="ಮುಂದೆ ಹೋಗು">ಮುಂದೆ ಹೋಗು</button>
+            <button class="chip" data-kn="ಎಡಕ್ಕೆ ತಿರುಗು">ಎಡಕ್ಕೆ ತಿರುಗು</button>
+            <button class="chip" data-kn="ಬಲಕ್ಕೆ ತಿರುಗು">ಬಲಕ್ಕೆ ತಿರುಗು</button>
+            <button class="chip" data-kn="ನಿಲ್ಲು">ನಿಲ್ಲು</button>
+            <button class="chip" data-kn="ಆಸ್ಪತ್ರೆ">ಆಸ್ಪತ್ರೆ</button>
+            <button class="chip" data-kn="ಸ್ವಾಗತ ಕೌಂಟರ್">ಸ್ವಾಗತ ಕೌಂಟರ್</button>
+          </div>
+        </div>
+
+        <!-- Gesture Recognition Panel -->
+        <div class="glass-card panel gesture-panel">
+          <div class="panel-header">
+            <span>Vision &amp; Hand Gestures</span>
+            <button class="btn btn-xs btn-teal" id="btnCamToggle">Cam: ON</button>
+          </div>
+          <div class="gesture-meta">
+            <span>Detected: <strong id="gestureLabel">NONE</strong></span>
+            <span class="muted" id="gestureStatus">ACTIVE</span>
+          </div>
+          <div class="video-frame">
+            <img id="videoFeed" src="/api/video_feed" alt="Webcam Hand Tracking Feed" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Center Column: Live A* Map -->
+      <section class="col col-center">
+        <div class="glass-card panel map-panel">
+          <div class="panel-header">
+            <span id="mapTitle">Live A* Navigation Map — Hospital</span>
+            <span class="muted">24×16 Grid | Obstacle Avoidance</span>
+          </div>
+          <div class="map-canvas-wrap">
+            <canvas id="mapCanvas" width="768" height="512"></canvas>
+          </div>
+          <div class="map-footer">
+            Left-Click Map: Navigate with A* &nbsp;|&nbsp; Right-Click Cell: Add/Remove Obstacle
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Column -->
+      <section class="col col-right">
+        <!-- Environment Switcher -->
+        <div class="glass-card panel">
+          <div class="panel-header"><span>Environment</span></div>
+          <div class="btn-row three">
+            <button class="btn active" id="btnEnvHospital">Hospital</button>
+            <button class="btn" id="btnEnvCollege">College</button>
+            <button class="btn btn-amber" id="btnReset">Reset</button>
+          </div>
+        </div>
+
+        <!-- Destinations -->
+        <div class="glass-card panel">
+          <div class="panel-header"><span>Destinations (A* Auto)</span></div>
+          <div class="dest-list" id="destList"></div>
+        </div>
+
+        <!-- Manual & Keyboard Controls -->
+        <div class="glass-card panel">
+          <div class="panel-header"><span>Manual &amp; Keyboard Controls</span></div>
+          <div class="dpad">
+            <div></div>
+            <button class="btn" data-move="FORWARD">Forward (W)</button>
+            <div></div>
+            <button class="btn" data-move="LEFT">Left (A)</button>
+            <button class="btn btn-rose" data-move="STOP">STOP</button>
+            <button class="btn" data-move="RIGHT">Right (D)</button>
+            <div></div>
+            <button class="btn" data-move="BACKWARD">Back (S)</button>
+            <div></div>
+          </div>
+          <p class="keys-hint">Keys: WASD/Arrows Move | Space Stop | V Voice | G Cam | E Env</p>
+        </div>
+
+        <!-- Command History -->
+        <div class="glass-card panel history-panel">
+          <div class="panel-header"><span>Command History</span></div>
+          <ul class="history-list" id="historyList"></ul>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <audio id="ttsAudio" preload="auto"></audio>
+  <script src="/static/app.js"></script>
+</body>
+</html>

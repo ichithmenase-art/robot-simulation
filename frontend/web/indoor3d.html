@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ROBO-KANNADALLI | 3D Indoor Navigation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+  <link rel="stylesheet" href="/static/indoor.css" />
+  <link rel="stylesheet" href="/static/indoor3d.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/static/vendor/three.module.js",
+        "three/addons/controls/OrbitControls.js": "/static/vendor/OrbitControls.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="viewport-shell">
+    <!-- Full-Bleed 3D Canvas -->
+    <div id="threeContainer" class="three-fullscreen"></div>
+
+    <!-- Top-Left Floating Route & Voice Card -->
+    <div class="hud-panel hud-top-left glass-hud">
+      <div class="hud-brand-row">
+        <div class="brand-dot"></div>
+        <div>
+          <h1>ROBO-KANNADALLI 3D</h1>
+          <span class="hud-sub" id="buildingBadge">JNNCE College Campus</span>
+        </div>
+        <div class="status-pill" id="statusPill">
+          <span class="status-dot" id="statusDot"></span>
+          <span id="statusText">IDLE</span>
+        </div>
+      </div>
+
+      <div class="route-selectors">
+        <div class="field-row">
+          <label>Building</label>
+          <select id="buildingSelect" class="select-input"></select>
+        </div>
+        <div class="field-row">
+          <label>From</label>
+          <select id="startSelect" class="select-input"></select>
+        </div>
+        <div class="field-row">
+          <label>To</label>
+          <select id="destSelect" class="select-input"></select>
+        </div>
+        <div class="field-row">
+          <label>Search</label>
+          <input id="searchInput" class="text-input" type="text" placeholder="Filter room, lab, library..." />
+        </div>
+      </div>
+
+      <!-- Voice & Language Bar -->
+      <div class="voice-hud">
+        <div class="voice-hud-top">
+          <select id="langSelect" class="select-mini">
+            <option value="kn">ಕನ್ನಡ (kn-IN)</option>
+            <option value="en">English (en-US)</option>
+          </select>
+          <button class="btn btn-xs btn-violet" id="btnVoiceActivate">Mic Voice</button>
+          <span class="voice-status-mini" id="voiceStatusLine">Say "ನಿಲ್ಲು" or "Stop"</span>
+        </div>
+        <div class="voice-input-row">
+          <input id="voiceTextInput" class="text-input" type="text" placeholder="Type: ಲೈಬ್ರರಿಗೆ ಹೋಗು / Go to library / Stop" />
+          <button class="btn btn-xs btn-teal" id="btnSendVoice">Go</button>
+        </div>
+        <div class="quick-kn-chips">
+          <button class="chip" data-cmd="ಲೈಬ್ರರಿಗೆ ಹೋಗು">ಲೈಬ್ರರಿಗೆ ಹೋಗು</button>
+          <button class="chip" data-cmd="ಲ್ಯಾಬ್‌ಗೆ ಹೋಗು">ಲ್ಯಾಬ್‌ಗೆ ಹೋಗು</button>
+          <button class="chip" data-cmd="ಮುಂದೆ ಹೋಗು">ಮುಂದೆ ಹೋಗು</button>
+          <button class="chip chip-stop" data-cmd="ನಿಲ್ಲು">ನಿಲ್ಲು</button>
+          <button class="chip" data-cmd="ಮತ್ತೆ ಪ್ರಾರಂಭಿಸು">ಮತ್ತೆ ಪ್ರಾರಂಭಿಸು</button>
+          <button class="chip" data-cmd="Go to library">Go to library</button>
+          <button class="chip chip-stop" data-cmd="Stop">Stop</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Top-Right Floating Camera, Floor & Mode Switcher -->
+    <div class="hud-panel hud-top-right glass-hud">
+      <div class="hud-toolbar">
+        <button class="btn btn-xs active" id="camOrbit">3D Orbit</button>
+        <button class="btn btn-xs" id="camTop">Top View</button>
+        <button class="btn btn-xs" id="camFpv">1st Person</button>
+        <span class="sep">|</span>
+        <div id="floorTabs" class="floor-row"></div>
+        <span class="sep">|</span>
+        <a class="btn btn-xs" href="/indoor" style="text-decoration:none;">2D Map</a>
+        <a class="btn btn-xs" href="/" style="text-decoration:none;">Robot Sim</a>
+        <span class="conn-badge" id="connBadge">LIVE</span>
+      </div>
+      <div class="hud-hint">Drag: Rotate | Scroll: Zoom | Click Floor: Add/Remove 3D Obstacle</div>
+    </div>
+
+    <!-- Error Banner -->
+    <div class="error-banner hud-error" id="errorBanner" hidden></div>
+
+    <!-- Bottom-Left Floating Mini-Map -->
+    <div class="hud-panel hud-bottom-left glass-hud">
+      <div class="mini-head">
+        <span>LIVE MINI-MAP</span>
+        <span id="miniFloorLabel">Floor 1</span>
+      </div>
+      <canvas id="miniMapCanvas" width="234" height="144"></canvas>
+    </div>
+
+    <!-- Bottom-Center Floating Control Dock -->
+    <div class="hud-panel hud-bottom-center glass-hud">
+      <button class="btn btn-teal" id="btnStart">Start</button>
+      <button class="btn btn-amber" id="btnPause">Pause</button>
+      <button class="btn" id="btnResume">Resume</button>
+      <button class="btn btn-emergency" id="btnEmergencyStop">EMERGENCY STOP (ನಿಲ್ಲು)</button>
+      <button class="btn" id="btnReset">Reset</button>
+    </div>
+
+    <!-- Bottom-Right Floating Telemetry & Instructions Card -->
+    <div class="hud-panel hud-bottom-right glass-hud">
+      <div class="tele-summary">
+        <div><small>Position</small><strong id="telePos">F1 (3,11)</strong></div>
+        <div><small>Destination</small><strong id="teleDest">Library</strong></div>
+        <div><small>Distance</small><strong id="teleDist">0.0 m</strong></div>
+        <div><small>ETA</small><strong id="teleTime">0.0 s</strong></div>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-head">
+          <span>Route Progress</span>
+          <strong id="progressPct">0%</strong>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <div class="spoken-compact">
+        <div class="spoken-kn" id="hudSpokenKn">ನೀವು ಈಗ ಮುಖ್ಯ ಪ್ರವೇಶದ್ವಾರದಲ್ಲಿದ್ದೀರಿ.</div>
+        <div class="spoken-en" id="hudSpokenEn">You are at the main entrance.</div>
+      </div>
+
+      <ol class="steps-list compact-steps" id="stepsList"></ol>
+      <ul class="history-list compact-hist" id="voiceHistoryList"></ul>
+    </div>
+  </div>
+
+  <audio id="ttsAudio" preload="auto"></audio>
+  <script type="module" src="/static/indoor3d.js"></script>
+</body>
+</html>

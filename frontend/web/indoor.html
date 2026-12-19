@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ROBO-KANNADALLI | Indoor Navigation System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+  <link rel="stylesheet" href="/static/indoor.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar glass-card">
+      <div class="brand">
+        <div class="brand-dot"></div>
+        <div>
+          <h1>INDOOR NAVIGATION MODULE</h1>
+          <p class="subtitle">ROBO-KANNADALLI | Multi-Floor A* Pathfinding &amp; Bilingual Voice Guidance</p>
+        </div>
+      </div>
+
+      <div class="env-pill" id="buildingBadge">JNNCE College Campus</div>
+
+      <div class="header-right">
+        <a class="btn btn-teal" href="/indoor3d" style="text-decoration:none;">3D View</a>
+        <a class="btn" href="/" style="text-decoration:none;">Robot Simulator</a>
+        <div class="conn-badge" id="connBadge">CONNECTING...</div>
+        <div class="status-pill" id="statusPill">
+          <span class="status-dot" id="statusDot"></span>
+          <span id="statusText">IDLE</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- 3-Column Dashboard -->
+    <main class="dashboard-grid indoor-grid">
+      <!-- LEFT PANEL -->
+      <section class="col">
+        <div class="glass-card panel">
+          <div class="panel-header"><span>Building &amp; Locations</span></div>
+
+          <label class="field-label" for="buildingSelect">Building Map</label>
+          <select id="buildingSelect" class="select-input"></select>
+
+          <label class="field-label" for="searchInput">Search Location</label>
+          <input id="searchInput" class="text-input" type="text" placeholder="Search room, lab, shop..." />
+
+          <label class="field-label" for="startSelect">Start Location</label>
+          <select id="startSelect" class="select-input"></select>
+
+          <label class="field-label" for="destSelect">Destination</label>
+          <select id="destSelect" class="select-input"></select>
+        </div>
+
+        <div class="glass-card panel">
+          <div class="panel-header"><span>Navigation Controls</span></div>
+          <div class="btn-row">
+            <button class="btn btn-teal" id="btnStart">Start</button>
+            <button class="btn btn-amber" id="btnPause">Pause</button>
+          </div>
+          <div class="btn-row three">
+            <button class="btn" id="btnResume">Resume</button>
+            <button class="btn btn-rose" id="btnStop">Stop</button>
+            <button class="btn" id="btnReset">Reset</button>
+          </div>
+          <div class="speed-row">
+            <label for="speedSlider">Speed: <strong id="speedValue">1.0x</strong></label>
+            <input id="speedSlider" type="range" min="0.5" max="3.0" step="0.25" value="1.0" />
+          </div>
+        </div>
+
+        <div class="glass-card panel">
+          <div class="panel-header"><span>Obstacle Management</span></div>
+          <label class="field-label" for="obsTypeSelect">Click Map Cell to Toggle Obstacle</label>
+          <select id="obsTypeSelect" class="select-input">
+            <option value="corridor_block">Blocked Corridor (ಕಾರಿಡಾರ್ ಮುಚ್ಚಲಾಗಿದೆ)</option>
+            <option value="closed_room">Closed Room (ಮುಚ್ಚಿದ ಕೊಠಡಿ)</option>
+            <option value="restricted">Restricted Area (ನಿರ್ಬಂಧಿತ ಪ್ರದೇಶ)</option>
+            <option value="maintenance">Maintenance Zone (ನಿರ್ವಹಣಾ ವಲಯ)</option>
+          </select>
+        </div>
+
+        <div class="glass-card panel">
+          <div class="panel-header">
+            <span>Kannada &amp; English Voice</span>
+            <button class="btn btn-xs btn-violet" id="btnMic">Mic</button>
+          </div>
+          <div class="voice-input-row">
+            <input id="voiceTextInput" class="text-input" type="text" placeholder="Type: Go to library / ಲೈಬ್ರರಿಗೆ ಹೋಗು" />
+            <button class="btn btn-teal" id="btnSendVoice">Send</button>
+          </div>
+          <div class="quick-kn-chips">
+            <button class="chip" data-cmd="ಲೈಬ್ರರಿಗೆ ಹೋಗು">ಲೈಬ್ರರಿಗೆ ಹೋಗು</button>
+            <button class="chip" data-cmd="Go to library">Go to library</button>
+            <button class="chip" data-cmd="ಮುಂದೆ ಹೋಗು">ಮುಂದೆ ಹೋಗು</button>
+            <button class="chip" data-cmd="ಎಡಕ್ಕೆ ತಿರುಗು">ಎಡಕ್ಕೆ ತಿರುಗು</button>
+            <button class="chip" data-cmd="ಬಲಕ್ಕೆ ತಿರುಗು">ಬಲಕ್ಕೆ ತಿರುಗು</button>
+            <button class="chip" data-cmd="ನಿಲ್ಲು">ನಿಲ್ಲು</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- CENTER: Interactive Indoor Building Map -->
+      <section class="col">
+        <div class="glass-card panel map-panel">
+          <div class="panel-header">
+            <span id="mapTitle">Interactive Indoor Map</span>
+            <div class="floor-tabs" id="floorTabs"></div>
+          </div>
+
+          <div class="error-banner" id="errorBanner" hidden></div>
+
+          <div class="map-canvas-wrap">
+            <canvas id="indoorCanvas" width="832" height="512"></canvas>
+          </div>
+
+          <div class="map-footer">
+            Click any walkable corridor cell to add/remove an obstacle &nbsp;|&nbsp; A* automatically recalculates alternative routes
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT PANEL: Telemetry & Step-by-Step Instructions -->
+      <section class="col">
+        <div class="glass-card panel">
+          <div class="panel-header"><span>Live Telemetry</span></div>
+          <div class="telemetry-grid">
+            <div class="tele-card">
+              <small>Current Position</small>
+              <strong id="telePos">Floor 1 (3, 11)</strong>
+            </div>
+            <div class="tele-card">
+              <small>Destination</small>
+              <strong id="teleDest">Library</strong>
+            </div>
+            <div class="tele-card">
+              <small>Distance Remaining</small>
+              <strong id="teleDist">0.0 m</strong>
+            </div>
+            <div class="tele-card">
+              <small>Est. Walking Time</small>
+              <strong id="teleTime">0.0 s</strong>
+            </div>
+          </div>
+
+          <div class="progress-wrap">
+            <div class="progress-head">
+              <span>Navigation Progress</span>
+              <strong id="progressPct">0%</strong>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card panel">
+          <div class="panel-header"><span>Spoken Guidance (EN / KN)</span></div>
+          <div class="spoken-box">
+            <div class="spoken-en" id="spokenEn">Select start and destination.</div>
+            <div class="spoken-kn" id="spokenKn">ಪ್ರಾರಂಭದ ಸ್ಥಳ ಮತ್ತು ಗುರಿಯನ್ನು ಆಯ್ಕೆಮಾಡಿ.</div>
+          </div>
+        </div>
+
+        <div class="glass-card panel steps-panel">
+          <div class="panel-header"><span>Step-by-Step Instructions</span></div>
+          <ol class="steps-list" id="stepsList"></ol>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <audio id="ttsAudio" preload="auto"></audio>
+  <script src="/static/indoor.js"></script>
+</body>
+</html>

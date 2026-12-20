@@ -1,0 +1,466 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "amenity": "college",
+        "name": "JNNCE Campus"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              75.5773726,
+              13.9662301
+            ],
+            [
+              75.5805199,
+              13.9662301
+            ],
+            [
+              75.5805199,
+              13.9688396
+            ],
+            [
+              75.5773726,
+              13.9688396
+            ],
+            [
+              75.5773726,
+              13.9662301
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "leisure": "pitch",
+        "sport": "cricket",
+        "name": "JNNCE Cricket Ground"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              75.5783909,
+              13.9681422
+            ],
+            [
+              75.5794091,
+              13.9681422
+            ],
+            [
+              75.5794091,
+              13.9687271
+            ],
+            [
+              75.5783909,
+              13.9687271
+            ],
+            [
+              75.5783909,
+              13.9681422
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "highway": "secondary",
+        "name": "Savlanga Rd Frontage"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            75.5776041,
+            13.966365
+          ],
+          [
+            75.5789,
+            13.966365
+          ],
+          [
+            75.5801959,
+            13.966365
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "highway": "service",
+        "name": "Main Entrance Drive"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            75.5789,
+            13.966365
+          ],
+          [
+            75.5789,
+            13.9665
+          ],
+          [
+            75.5789,
+            13.9669949
+          ],
+          [
+            75.5789,
+            13.9673548
+          ],
+          [
+            75.5789,
+            13.9677148
+          ],
+          [
+            75.5789,
+            13.9680747
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "highway": "footway",
+        "name": "South Campus Walkway"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            75.5781132,
+            13.9669949
+          ],
+          [
+            75.5789,
+            13.9669949
+          ],
+          [
+            75.5797794,
+            13.9669949
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "highway": "service",
+        "name": "Central Academic Avenue"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            75.5781132,
+            13.9677148
+          ],
+          [
+            75.5789,
+            13.9677148
+          ],
+          [
+            75.5797794,
+            13.9677148
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "highway": "footway",
+        "name": "West Library Walk"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            75.5781132,
+            13.9669949
+          ],
+          [
+            75.5781132,
+            13.9677148
+          ],
+          [
+            75.5781132,
+            13.9680747
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "highway": "footway",
+        "name": "East Academic Walk"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            75.5797794,
+            13.9669949
+          ],
+          [
+            75.5797794,
+            13.9677148
+          ],
+          [
+            75.5797794,
+            13.9680747
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "highway": "path",
+        "name": "Cricket Ground Perimeter"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            75.5781132,
+            13.9680747
+          ],
+          [
+            75.5789,
+            13.9680747
+          ],
+          [
+            75.5797794,
+            13.9680747
+          ],
+          [
+            75.5797794,
+            13.9684346
+          ],
+          [
+            75.5789,
+            13.9684346
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "building": "university",
+        "name": "Admin Block"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              75.5783724,
+              13.9672289
+            ],
+            [
+              75.5787611,
+              13.9672289
+            ],
+            [
+              75.5787611,
+              13.9674808
+            ],
+            [
+              75.5783724,
+              13.9674808
+            ],
+            [
+              75.5783724,
+              13.9672289
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "building": "university",
+        "name": "Central Library"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              75.57753,
+              13.9675618
+            ],
+            [
+              75.5779373,
+              13.9675618
+            ],
+            [
+              75.5779373,
+              13.9678677
+            ],
+            [
+              75.57753,
+              13.9678677
+            ],
+            [
+              75.57753,
+              13.9675618
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "building": "university",
+        "name": "CSE & ISE Block"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              75.5799645,
+              13.9675438
+            ],
+            [
+              75.5803903,
+              13.9675438
+            ],
+            [
+              75.5803903,
+              13.9678857
+            ],
+            [
+              75.5799645,
+              13.9678857
+            ],
+            [
+              75.5799645,
+              13.9675438
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "building": "commercial",
+        "name": "Campus Canteen"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              75.5799645,
+              13.9668869
+            ],
+            [
+              75.5802793,
+              13.9668869
+            ],
+            [
+              75.5802793,
+              13.9671029
+            ],
+            [
+              75.5799645,
+              13.9671029
+            ],
+            [
+              75.5799645,
+              13.9668869
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "building": "university",
+        "name": "JNNCE Auditorium"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              75.5775485,
+              13.9668689
+            ],
+            [
+              75.5779188,
+              13.9668689
+            ],
+            [
+              75.5779188,
+              13.9671209
+            ],
+            [
+              75.5775485,
+              13.9671209
+            ],
+            [
+              75.5775485,
+              13.9668689
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "building": "university",
+        "name": "ECE & Physics Block"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              75.5791222,
+              13.9672289
+            ],
+            [
+              75.5795295,
+              13.9672289
+            ],
+            [
+              75.5795295,
+              13.9674808
+            ],
+            [
+              75.5791222,
+              13.9674808
+            ],
+            [
+              75.5791222,
+              13.9672289
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

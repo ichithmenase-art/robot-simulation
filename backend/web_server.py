@@ -23,6 +23,7 @@ from backend.gesture_control import GestureController
 from backend.indoor_navigator import IndoorNavigator
 from backend.kannada_voice import KannadaVoiceEngine
 from backend.navigation import GridMap
+from backend.outdoor_campus import OutdoorCampusSimulator
 from backend.robot import VirtualRobot
 from backend.voice_control import VoiceController, parse_kannada_command
 from database.db import DatabaseManager
@@ -45,6 +46,13 @@ class IndoorActionRequest(BaseModel):
     obs_type: str = "corridor_block"
 
 
+class CampusActionRequest(BaseModel):
+    action: str
+    value: Optional[str] = None
+    x: float = 0.0
+    y: float = 0.0
+
+
 class SimulationBackend:
     """Thread-safe simulation & AI coordinator shared by REST, WS, and MJPEG."""
 
@@ -57,6 +65,7 @@ class SimulationBackend:
         self.gesture = GestureController()
         self.db = DatabaseManager(config.DB_PATH)
         self.indoor = IndoorNavigator(building_id="college", speak_callback=self._prepare_speech)
+        self.campus = OutdoorCampusSimulator(speak_callback=self._prepare_speech)
 
         self.history: List[str] = []
         self.speech_text: str = config.KANNADA_RESPONSES["welcome"]
@@ -263,6 +272,7 @@ class SimulationBackend:
                     self._log_history("NAV", "Path blocked by obstacle")
 
                 self.indoor.update(dt)
+                self.campus.update(dt)
 
             time.sleep(1.0 / 30.0)
 
@@ -381,6 +391,29 @@ class SimulationBackend:
 
         return {"ok": True, "state": self.get_indoor_snapshot()}
 
+    def get_campus_snapshot(self) -> Dict[str, Any]:
+        with self.lock:
+            return self.campus.get_snapshot()
+
+    def execute_campus_action(self, req: CampusActionRequest) -> Dict[str, Any]:
+        with self.lock:
+            act = req.action
+            if act == "waypoint" and req.value:
+                self.campus.navigate_to_waypoint(req.value)
+            elif act == "point":
+                self.campus.navigate_to_point(req.x, req.y)
+            elif act == "pause":
+                self.campus.pause()
+            elif act == "resume":
+                self.campus.resume()
+            elif act == "stop":
+                self.campus.stop()
+            elif act == "reset":
+                self.campus.reset()
+            elif act == "speed" and req.value:
+                self.campus.speed_mps = max(1.0, min(15.0, float(req.value)))
+        return {"ok": True, "state": self.get_campus_snapshot()}
+
     def shutdown(self) -> None:
         self._running = False
         if self._sim_thread.is_alive():
@@ -437,6 +470,38 @@ async def serve_indoor3d():
     if not indoor3d_path.exists():
         raise HTTPException(status_code=404, detail="web/indoor3d.html not found")
     return FileResponse(str(indoor3d_path))
+
+
+@app.get("/campus")
+async def serve_campus():
+    campus_path = WEB_DIR / "campus.html"
+    if not campus_path.exists():
+        raise HTTPException(status_code=404, detail="web/campus.html not found")
+    return FileResponse(str(campus_path))
+
+
+@app.get("/api/campus/state")
+async def get_campus_state():
+    return _get_backend().get_campus_snapshot()
+
+
+@app.post("/api/campus/action")
+async def post_campus_action(req: CampusActionRequest):
+    return _get_backend().execute_campus_action(req)
+
+
+@app.websocket("/ws/campus")
+async def campus_websocket_endpoint(ws: WebSocket):
+    await ws.accept()
+    sim = _get_backend()
+    try:
+        while True:
+            await ws.send_json(sim.get_campus_snapshot())
+            await asyncio.sleep(0.05)
+    except WebSocketDisconnect:
+        pass
+    except Exception:
+        pass
 
 
 @app.get("/api/indoor/state")

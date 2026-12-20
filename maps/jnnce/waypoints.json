@@ -1,0 +1,51 @@
+{
+  "origin": {
+    "lat": 13.9665,
+    "lon": 75.5789,
+    "description": "JNNCE Main Gate local origin (0, 0) in meters"
+  },
+  "waypoints": {
+    "main_gate": {
+      "name": "JNNCE Main Gate",
+      "name_kn": "ಜೆಎನ್‌ಎನ್‌ಸಿಇ ಮುಖ್ಯ ದ್ವಾರ",
+      "x": 0.0,
+      "y": 0.0
+    },
+    "admin_block": {
+      "name": "Administrative Block",
+      "name_kn": "ಆಡಳಿತ ವಿಭಾಗ",
+      "x": 0.0,
+      "y": 95.0
+    },
+    "central_library": {
+      "name": "Central Library",
+      "name_kn": "ಕೇಂದ್ರ ಗ್ರಂಥಾಲಯ",
+      "x": -85.0,
+      "y": 135.0
+    },
+    "cse_block": {
+      "name": "CSE & ISE Block",
+      "name_kn": "ಸಿಎಸ್‌ಇ ಮತ್ತು ಐಎಸ್‌ಇ ವಿಭಾಗ",
+      "x": 95.0,
+      "y": 135.0
+    },
+    "canteen": {
+      "name": "Campus Canteen",
+      "name_kn": "ಕ್ಯಾಂಪಸ್ ಕ್ಯಾಂಟೀನ್",
+      "x": 95.0,
+      "y": 55.0
+    },
+    "auditorium": {
+      "name": "JNNCE Auditorium",
+      "name_kn": "ಸಭಾಂಗಣ",
+      "x": -85.0,
+      "y": 55.0
+    },
+    "cricket_ground": {
+      "name": "JNNCE Cricket Ground",
+      "name_kn": "ಕ್ರಿಕೆಟ್ ಮೈದಾನ",
+      "x": 0.0,
+      "y": 215.0
+    }
+  }
+}
